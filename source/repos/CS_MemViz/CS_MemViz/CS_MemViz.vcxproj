@@ -27,6 +27,15 @@
     <ClInclude Include="..\..\..\..\visualizer\src\imstb_rectpack.h" />
     <ClInclude Include="..\..\..\..\visualizer\src\imstb_textedit.h" />
     <ClInclude Include="..\..\..\..\visualizer\src\imstb_truetype.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_app.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_draw.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_layout.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_pointers.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_theme.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_ui.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_graph.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_runner.h" />
+    <ClInclude Include="..\..\..\..\visualizer\src\memviz_runs.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\..\visualizer\src\imgui.cpp" />
@@ -36,7 +45,12 @@
     <ClCompile Include="..\..\..\..\visualizer\src\imgui_impl_win32.cpp" />
     <ClCompile Include="..\..\..\..\visualizer\src\imgui_tables.cpp" />
     <ClCompile Include="..\..\..\..\visualizer\src\imgui_widgets.cpp" />
+    <ClCompile Include="..\..\..\..\visualizer\src\memviz_runner.cpp" />
+    <ClCompile Include="..\..\..\..\visualizer\src\memviz_runs.cpp" />
     <ClCompile Include="..\..\..\..\visualizer\src\main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\..\..\..\visualizer\src\memviz.rc" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -143,6 +157,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -152,8 +167,9 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>

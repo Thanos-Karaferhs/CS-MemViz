@@ -1,13 +1,11 @@
 #include <stdio.h>
 // Other standard includes go here
 #include <stdlib.h>
-// Tracker MUST be the last include(to the student)
-#include "tracker1st.h"
 
 int main()
 {
-    int *p;
-    *p = 40;
+    int value = 40;
+    int *p = &value;
     TRACK_PTR(p);
 
     *p = *p + 8;
@@ -20,7 +18,7 @@ int main()
     int *q = &x;
     TRACK_PTR(q);
 
-    printf("Done. Check memory_log.csv!\n");
+    printf("Done. Look at the steps in CS-MemViz!\n");
 
     return 0;
 }
