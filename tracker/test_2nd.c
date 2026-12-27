@@ -1,7 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-// last
-#include "tracker2nd.h"
 
 typedef struct Node
 {
@@ -15,27 +13,36 @@ typedef struct List
   size_t length;
 } List;
 
+// Adds a node at the start of the list, so the last value added becomes the head.
+void push(List *list, int data)
+{
+  Node *node = (Node *)malloc(sizeof(Node));
+  if (node == NULL)
+    return;
+  node->data = data;
+  node->next = list->head;
+
+  list->head = node;
+  list->length++;
+}
+
 int main()
 {
-
   List *my_list = (List *)malloc(sizeof(List));
+  if (my_list == NULL)
+    return 1;
   my_list->head = NULL;
   my_list->length = 0;
 
-  Node *first_node = (Node *)malloc(sizeof(Node));
-  first_node->data = 42;
-  first_node->next = NULL;
+  push(my_list, 42);
+  push(my_list, 7);
+  push(my_list, 15);
 
-  my_list->head = first_node;
-  my_list->length = 1;
+  printf("List created with length %zu and first value %d\n", my_list->length, my_list->head->data);
 
-  printf("List created with length %zu and data %d\n", my_list->length, my_list->head->data);
-  /*everyone from here on is currently been fixed. Do NOT use malloc without been needed in a linked list.(fix-idea:track if a pointer is currently seen the space you just malloced)*/
-  int *x = malloc(20);
-
-  printf("Malloc has been complited\n");
-  //  free(x);
-  // printf("Free has been complited\n");
-
+  // Not part of the list: the visualizer shows it separately, under "Other blocks".
+  int *x = (int *)malloc(5 * sizeof(int));
+  if (x != NULL)
+    x[0] = 99;
   return 0;
 }
